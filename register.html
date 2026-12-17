@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ShopEase</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+
+            <a href="index.html" class="logo">
+                Shop<span>Ease.</span>
+            </a>
+
+            <h1>Join ShopEase!</h1>
+
+            <p>
+                Create your account and discover
+                a new way to shop online.
+            </p>
+
+            <div class="brand-decoration">
+                YOUR SHOPPING JOURNEY STARTS HERE.
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-container">
+
+            <form id="registerForm" class="auth-form">
+
+                <h2>Create Account</h2>
+
+                <p class="form-description">
+                    Fill in your information to get started.
+                </p>
+
+                <label for="fullName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Your full name"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="example@email.com"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    required
+                >
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    I agree to the terms and conditions.
+                </label>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p class="switch-form">
+                    Already have an account?
+                    <a href="login.html">Sign In</a>
+                </p>
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

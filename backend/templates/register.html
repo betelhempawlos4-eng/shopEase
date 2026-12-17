@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ShopEase</title>
+
+    <//link rel="stylesheet" href="css/auth.css>
+    {% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+
+            <a href="index.html" class="logo">
+                Shop<span>Ease.</span>
+            </a>
+
+            <h1>Join ShopEase!</h1>
+
+            <p>
+                Create your account and discover
+                a new way to shop online.
+            </p>
+
+            <div class="brand-decoration">
+                YOUR SHOPPING JOURNEY STARTS HERE.
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-container">
+
+           <form> <div class="auth-container">
+    <div class="auth-card">
+
+        <h2>Create Account</h2>
+
+        <p class="auth-subtitle">
+            Join ShopEase and start shopping today.
+        </p>
+
+        <!-- Keep your existing Django registration form here -->
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+</div>
+</form>
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

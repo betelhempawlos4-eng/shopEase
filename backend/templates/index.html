@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+{% load static %}
+<link rel="stylesheet" href="/static/css/style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Online Shopping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+
+        <nav class="navbar">
+{% if user.is_authenticated %}
+    <span>Welcome, {{ user.username }}!</span>
+    <a href="{% url 'logout' %}">Logout</a>
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'register' %}">Register</a>
+{% endif %}
+
+<a href="{% url 'cart' %}">My Cart</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+           <div class="nav-icons">
+
+    <a href="login.html" aria-label="Login">
+        <i class="far fa-user"></i>
+    </a>
+
+    <a href="register.html" title="Create Account">
+        Register
+    </a>
+
+    <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="cartCount">0</span>
+    </a>
+
+</div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">WELCOME TO SHOEASE</p>
+
+            <h1>Discover Products<br>
+                You'll <span>Love.</span>
+            </h1>
+
+            <p>
+                Explore quality products, enjoy amazing prices,
+                and experience a better way to shop online.
+            </p>
+
+            <a href="#shop" class="primary-btn">
+                Explore Collection <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
+                alt="Featured red sneaker">
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="categories section" id="categories">
+
+        <div class="section-heading">
+            <p>EXPLORE</p>
+            <h2>Shop By Category</h2>
+        </div>
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <i class="fas fa-shirt"></i>
+                <h3>Fashion</h3>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-laptop"></i>
+                <h3>Electronics</h3>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-couch"></i>
+                <h3>Home & Living</h3>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-spa"></i>
+                <h3>Beauty</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {% for product in products %}
+
+<div class="product-card">
+
+{% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+{% endif %}
+
+<h3>{{ product.name }}</h3>
+
+<p>{{ product.description }}</p>
+
+<p class="price">
+    {{ product.price }}
+</p>
+
+<p>Category: {{ product.category.name }}</p>
+
+<p>Available stock: {{ product.stock }}</p>
+
+<form action="{% url 'add_to_cart' product.id %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">Add to Cart</button>
+</form>
+</div> {% empty %} \<p>No products available yet.\</p> {% endfor %}
+
+    <!-- PROMOTIONAL BANNER -->
+
+    <section class="promo">
+
+        <div>
+            <p>SHOP SMARTER</p>
+
+            <h2>Find Your Next Favorite Thing.</h2>
+
+            <a href="#shop" class="primary-btn">
+                Shop Now
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about section" id="about">
+
+        <div class="section-heading">
+
+            <p>ABOUT US</p>
+
+            <h2>Shopping Made Simple</h2>
+
+        </div>
+
+        <p>
+            ShopEase is an online shopping platform designed to make
+            discovering and purchasing products simple, convenient,
+            and enjoyable. We bring different product categories
+            together in one place.
+        </p>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter">
+
+        <h2>Stay Updated!</h2>
+
+        <p>Subscribe to receive updates about our latest products.</p>
+
+        <form id="newsletterForm">
+
+            <input type="email" placeholder="Enter your email" required>
+
+            <button type="submit">Subscribe</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>Shop<span>Ease.</span></h2>
+                <p>Your everyday shopping destination.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Email: support@shopease.com</p>
+                <p>Online Customer Support</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+   <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>
