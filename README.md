@@ -1,39 +1,36 @@
-# ShopEase – Full Stack E-Commerce Website
+# 🛍️ ShopEase — Online Shopping Platform
 
-ShopEase is a full-stack e-commerce web application developed as part of my CodeAlpha Full Stack Development Internship.
+ShopEase is a Django-based e-commerce web application designed to provide users with a simple and convenient online shopping experience.
 
-The project allows users to browse products, create accounts, add products to their shopping carts, and place orders through a simple online shopping experience.
+The platform allows customers to explore products, manage their shopping carts, create wishlists, and place orders through an organized interface.
 
-## Features
+## ✨ Features
 
-- User registration and login
-- Product listings and categories
-- Shopping cart management
-- Add and remove products from cart
-- Increase and decrease product quantities
-- Checkout and order placement
-- Order confirmation page
-- Personal order history
-- Django administration panel for managing products and orders
+- **Product Browsing:** Explore available products.
+- **Product Details:** View individual product information.
+- **User Authentication:** Register, log in, and manage user access.
+- **Shopping Cart:** Add and manage products before checkout.
+- **Wishlist:** Keep track of products you are interested in.
+- **Checkout:** Proceed through the order checkout process.
+- **Order Management:** View your orders and their status.
+- **Admin Management:** Manage products and orders through Django administration.
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Django | Web framework |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Interactive features |
+| SQLite | Database |
+| Git & GitHub | Version control |
 
-### Backend
-- Python
-- Django
-
-### Database
-- SQLite
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-shopEase/
+ShopEase/
 │
 ├── backend/
 │   ├── accounts/
@@ -41,34 +38,29 @@ shopEase/
 │   ├── config/
 │   ├── orders/
 │   ├── products/
+│   │   └── templates/
+│   ├── media/
 │   ├── static/
-│   ├── templates/
+│   │   ├── css/
+│   │   └── js/
 │   └── manage.py
 │
-├── css/
-├── image/
-├── js/
-├── index.html
-├── cart.html
-├── checkout.html
-├── login.html
-├── register.html
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## How to Run the Project
+## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone https://github.com/betelhempawlos4-eng/shopEase.git
 ```
 
-### 2. Open the project
+### 2. Navigate to the project folder
 
 ```bash
-cd shopEase/backend
+cd shopEase
 ```
 
 ### 3. Create a virtual environment
@@ -79,28 +71,28 @@ python -m venv .venv
 
 ### 4. Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-..\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### 5. Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### 6. Apply database migrations
+### 6. Navigate to the Django backend
+
+```bash
+cd backend
+```
+
+### 7. Apply database migrations
 
 ```bash
 python manage.py migrate
-```
-
-### 7. Create an administrator account
-
-```bash
-python manage.py createsuperuser
 ```
 
 ### 8. Start the development server
@@ -109,16 +101,30 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open your browser:
+Open your browser and visit:
 
 http://127.0.0.1:8000/
 
-## Developer
+## 🔐 Environment Configuration
+
+For deployment, configure these environment variables:
+
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG`
+- `DJANGO_ALLOWED_HOSTS`
+
+Do not publish production secret keys in your repository.
+
+## 👩‍💻 Developer
 
 **Betelhem Pawlos Kefyalew**
 
-GitHub: https://github.com/betelhempawlos4-eng
+- GitHub: https://github.com/betelhempawlos4-eng
 
-## Project Purpose
+## 📌 Project Information
 
-This project was developed to practice full-stack web development, backend development with Django, database management, and the implementation of e-commerce functionality.
+Developed as a Full Stack Development project for the CodeAlpha Internship.
+
+---
+
+⭐ Thank you for checking out ShopEase!
