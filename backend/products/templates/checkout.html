@@ -1,0 +1,706 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Checkout | ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f8f6f1;
+            --white: #ffffff;
+            --dark: #25251f;
+            --muted: #85847d;
+            --orange: #e87935;
+            --orange-dark: #cf6223;
+            --border: #ece9e2;
+            --green: #43866a;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 78px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #65645e;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        /* MAIN PAGE */
+
+        .checkout-page {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--orange);
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROGRESS */
+
+        .checkout-progress {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 35px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+        }
+
+        .progress-step.current {
+            color: var(--orange);
+        }
+
+        .step-number {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9f3ed;
+        }
+
+        .progress-step.current .step-number {
+            background: #fff0e5;
+        }
+
+        .progress-line {
+            height: 1px;
+            width: 55px;
+            background: #ddd8ce;
+        }
+
+        /* LAYOUT */
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 27px;
+        }
+
+        .heading-icon {
+            width: 42px;
+            height: 42px;
+            background: #fff2e8;
+            color: var(--orange);
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+        }
+
+        .card-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+        }
+
+        .card-heading p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* FORM */
+
+        .checkout-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--dark);
+            background: #fdfcf9;
+            outline: none;
+            transition: .2s;
+        }
+
+        .checkout-form input:focus,
+        .checkout-form textarea:focus {
+            border-color: var(--orange);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(232, 121, 53, .09);
+        }
+
+        .checkout-form input::placeholder,
+        .checkout-form textarea::placeholder {
+            color: #aaa69d;
+        }
+
+        .checkout-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .input-hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* ORDER SUMMARY */
+
+        .summary-card {
+            position: sticky;
+            top: 25px;
+        }
+
+        .summary-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .summary-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .order-item p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .item-price {
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 22px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total span {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .summary-total strong {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            color: var(--orange);
+        }
+
+        /* ORDER BUTTON */
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: var(--orange);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .place-order-btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+        }
+
+        .place-order-btn i {
+            margin-left: 8px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .back-link:hover {
+            color: var(--orange);
+        }
+
+        /* TRUST INFORMATION */
+
+        .trust-box {
+            margin-top: 25px;
+            padding: 16px;
+            background: #f7faf7;
+            border-radius: 10px;
+        }
+
+        .trust-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 11px;
+            color: #64776b;
+            margin-bottom: 12px;
+        }
+
+        .trust-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trust-item i {
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 14px 17px;
+            background: #fff0e5;
+            color: #a65323;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                padding: 0 5%;
+                height: 68px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .checkout-page {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .checkout-card {
+                padding: 20px;
+            }
+
+            .checkout-progress {
+                gap: 7px;
+                font-size: 10px;
+            }
+
+            .progress-line {
+                width: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            Shop<span>Ease.</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="{% url 'cart' %}">My Cart</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<main class="checkout-page">
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> /
+        <a href="{% url 'cart' %}">Cart</a> /
+        <span>Checkout</span>
+    </div>
+
+
+    <div class="page-heading">
+        <h1>Complete Your Order</h1>
+        <p>You're just one step away from completing your shopping.</p>
+    </div>
+
+
+    <div class="checkout-progress">
+
+        <div class="progress-step">
+            <span class="step-number">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            Cart
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step current">
+            <span class="step-number">2</span>
+            Checkout
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step">
+            <span class="step-number">3</span>
+            Complete
+        </div>
+
+    </div>
+
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <div class="checkout-container">
+
+        <!-- DELIVERY INFORMATION -->
+
+        <section class="checkout-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                    <h2>Delivery Information</h2>
+                    <p>Where should we deliver your order?</p>
+                </div>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{% url 'checkout' %}"
+                  class="checkout-form">
+
+                {% csrf_token %}
+
+
+                <div class="input-group">
+
+                    <label for="full_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="address">Delivery Address</label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your complete delivery address"
+                        autocomplete="street-address"
+                        required
+                    ></textarea>
+
+                    <p class="input-hint">
+                        Include your city, area, street, and any useful delivery directions.
+                    </p>
+
+                </div>
+
+
+                <button type="submit" class="place-order-btn">
+                    Place My Order
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <aside class="checkout-card summary-card">
+
+            <h2 class="summary-title">Order Summary</h2>
+
+            <p class="summary-subtitle">
+                Review your selected products.
+            </p>
+
+
+            {% for item in items %}
+
+            <div class="order-item">
+
+                <div>
+                    <strong>{{ item.product.name }}</strong>
+                    <p>Quantity: {{ item.quantity }}</p>
+                </div>
+
+                <span class="item-price">
+                    ${{ item.subtotal|floatformat:2 }}
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <p style="font-size:13px; color:#85847d;">
+                Your order has no items.
+            </p>
+
+            {% endfor %}
+
+
+            <hr class="summary-divider">
+
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong>${{ total|floatformat:2 }}</strong>
+            </div>
+
+
+            <a href="{% url 'cart' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Cart
+            </a>
+
+
+            <div class="trust-box">
+
+                <div class="trust-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure checkout
+                </div>
+
+                <div class="trust-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    Delivery information provided before ordering
+                </div>
+
+                <div class="trust-item">
+                    <i class="fa-solid fa-headset"></i>
+                    Customer support available
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    © 2026 ShopEase. All rights reserved.
+</footer>
+
+</body>
+</html>

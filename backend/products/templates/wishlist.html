@@ -1,0 +1,221 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | ShopEase</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="wishlist-body">
+
+<header class="main-header">
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            Shop<span>Ease.</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#shop">Shop</a></li>
+            <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="{% url 'cart' %}" class="cart-button">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+
+<main class="wishlist-page">
+
+    <section class="wishlist-heading">
+        <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+
+        <h1>My <span>Wishlist</span> <i class="fas fa-heart"></i></h1>
+
+        <p>All the products you love, collected in one place.</p>
+
+        <h3 id="wishlistCount">0 saved products</h3>
+    </section>
+
+
+    <section class="wishlist-products">
+
+        <div class="wishlist-grid" id="wishlistGrid">
+
+            {% for product in products %}
+
+            <div class="wishlist-page-card"
+                 data-product-id="{{ product.id }}"
+                 style="display: none;">
+
+                <div class="wishlist-product-image">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% else %}
+                        <div class="wishlist-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    {% endif %}
+
+                    <button class="remove-wishlist"
+                            type="button"
+                            data-product-id="{{ product.id }}"
+                            title="Remove from wishlist">
+
+                        <i class="fas fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="wishlist-product-info">
+
+                    <span class="product-category">
+                        {{ product.category.name }}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description|truncatewords:12 }}</p>
+
+                    <div class="wishlist-product-bottom">
+
+                        <strong>${{ product.price }}</strong>
+
+                        <form action="{% url 'add_to_cart' product.id %}"
+                              method="POST">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="add-button">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>No products have been added yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="wishlist-empty" id="wishlistEmpty"
+             style="display: none;">
+
+            <i class="far fa-heart"></i>
+
+            <h2>Your wishlist is empty!</h2>
+
+            <p>Explore our shop and save products you love.</p>
+
+            <a href="/#shop" class="banner-button">
+                Explore Products
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="copyright">
+        <p>© 2026 ShopEase. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let wishlist = JSON.parse(
+        localStorage.getItem("shopeaseWishlist")
+    ) || [];
+
+    const cards = document.querySelectorAll(".wishlist-page-card");
+    const count = document.getElementById("wishlistCount");
+    const emptyMessage = document.getElementById("wishlistEmpty");
+
+    function updateWishlistPage() {
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const productId = card.dataset.productId;
+
+            if (wishlist.includes(productId)) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        count.textContent = visibleCount + " saved product" +
+            (visibleCount === 1 ? "" : "s");
+
+        emptyMessage.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+
+    document.querySelectorAll(".remove-wishlist").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const productId = this.dataset.productId;
+
+            wishlist = wishlist.filter(id => id !== productId);
+
+            localStorage.setItem(
+                "shopeaseWishlist",
+                JSON.stringify(wishlist)
+            );
+
+            updateWishlistPage();
+
+        });
+
+    });
+
+
+    updateWishlistPage();
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Discover Something Amazing</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement-bar">
+    Welcome to ShopEase — Discover products you'll love.
+</div>
+
+
+<!-- HEADER -->
+<header class="main-header">
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            Shop<span>Ease.</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+                <span class="welcome-user">
+                    Hi, {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="nav-button">
+                    Sign Up
+                </a>
+            {% endif %}
+
+            <a href="{% url 'wishlist' %}" aria-label="Wishlist">
+                <i class="far fa-heart"></i>
+            </a>
+
+            <a href="{% url 'cart' %}" class="cart-button">
+                <i class="fas fa-shopping-bag"></i>
+                Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            YOUR HAPPY SHOPPING PLACE
+        </span>
+
+        <h1>
+            Discover Products
+            <span>You'll Love.</span>
+        </h1>
+
+        <p>
+            From everyday essentials to exciting new finds,
+            discover a collection made for your lifestyle.
+            Shopping should be simple, enjoyable and convenient.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#shop" class="hero-button">
+                Explore Collection
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+            alt="Modern shopping store"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+<section class="benefits">
+
+    <div class="benefit-item">
+        <i class="fas fa-shopping-bag"></i>
+        <div>
+            <h4>Easy Shopping</h4>
+            <p>Simple ordering process</p>
+        </div>
+    </div>
+
+    <div class="benefit-item">
+        <i class="fas fa-star"></i>
+        <div>
+            <h4>Great Finds</h4>
+            <p>Discover something new</p>
+        </div>
+    </div>
+
+    <div class="benefit-item">
+        <i class="fas fa-lock"></i>
+        <div>
+            <h4>Secure Accounts</h4>
+            <p>Your account matters</p>
+        </div>
+    </div>
+
+    <div class="benefit-item">
+        <i class="fas fa-headset"></i>
+        <div>
+            <h4>Customer Support</h4>
+            <p>We're here to help</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">EXPLORE OUR STORE</span>
+
+        <h2>Shop by Category</h2>
+
+        <p>Find exactly what you're looking for.</p>
+
+    </div>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <a href="#shop"
+           class="category-card"
+           data-category-link="{{ category.name|escape }}">
+
+            {% if category.name == 'Fashion' %}
+                <i class="fas fa-shirt"></i>
+
+            {% elif category.name == 'Electronics' %}
+                <i class="fas fa-laptop"></i>
+
+            {% elif category.name == 'Books' %}
+                <i class="fas fa-book"></i>
+
+            {% else %}
+                <i class="fas fa-layer-group"></i>
+            {% endif %}
+
+            <h3>{{ category.name }}</h3>
+
+            <p>
+                {{ category.description|default:"Explore our collection" }}
+            </p>
+
+            <span>Explore <i class="fas fa-arrow-right"></i></span>
+
+        </a>
+
+        {% empty %}
+
+        <p>No categories available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- SHOP -->
+<section class="shop-section" id="shop">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">OUR COLLECTION</span>
+
+        <h2>Discover Our Products</h2>
+
+        <p>Find your next favorite item.</p>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+    <div class="shop-toolbar">
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products..."
+                aria-label="Search products"
+            >
+
+        </div>
+
+
+        <select id="categoryFilter" aria-label="Filter by category">
+
+            <option value="all">All Categories</option>
+
+            {% for category in categories %}
+
+            <option value="{{ category.name|escape }}">
+                {{ category.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <select id="sortProducts" aria-label="Sort products">
+
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid" id="productGrid">
+
+        {% for product in products %}
+
+        <article class="product-card"
+                 data-name="{{ product.name|lower }}"
+                 data-category="{{ product.category.name|escape }}"
+                 data-price="{{ product.price }}">
+
+            <div class="product-image">
+
+                <a href="{% url 'product_detail' product.id %}">
+
+                    {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                    >
+
+                    {% else %}
+
+                    <div class="product-placeholder">
+                        <i class="fas fa-image"></i>
+                        <span>No Image Available</span>
+                    </div>
+
+                    {% endif %}
+
+                </a>
+
+
+                {% if product.stock <= 5 and product.stock > 0 %}
+
+                <span class="product-badge">
+                    Limited Stock
+                </span>
+
+                {% endif %}
+
+
+                <button
+                    class="wishlist-button"
+                    type="button"
+                    aria-label="Add to wishlist"
+                    title="Add to wishlist"
+                    data-product-id="{{ product.id }}"
+                >
+                    <i class="far fa-heart"></i>
+                </button>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.category.name }}
+                </span>
+
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ product.description|truncatewords:15 }}
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        ${{ product.price }}
+                    </span>
+
+                    <form
+                        action="{% url 'add_to_cart' product.id %}"
+                        method="POST"
+                    >
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="add-button">
+
+                            <i class="fas fa-plus"></i>
+                            Add
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-products">
+
+            <i class="fas fa-box-open"></i>
+
+            <h3>No products available yet.</h3>
+
+            <p>Please check back later!</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div id="noProducts" style="display:none; text-align:center; padding:40px;">
+        <i class="fas fa-search"></i>
+        <h3>No matching products found.</h3>
+        <p>Try another search or category.</p>
+    </div>
+
+</section>
+
+
+<!-- DISCOVERY BANNER -->
+<section class="discovery-banner">
+
+    <div class="discovery-content">
+
+        <span class="eyebrow">A WORLD OF POSSIBILITIES</span>
+
+        <h2>Something Special Is Waiting for You.</h2>
+
+        <p>
+            Explore our collections and discover your next favorite product.
+        </p>
+
+        <a href="#shop" class="banner-button">
+            Start Exploring
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+
+    <span class="eyebrow">GET TO KNOW US</span>
+
+    <h2>Welcome to ShopEase</h2>
+
+    <p>
+        ShopEase is designed to make online shopping simple,
+        enjoyable and convenient. Explore different categories,
+        discover products and enjoy a smooth shopping experience.
+    </p>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+
+    <span class="eyebrow">STAY CONNECTED</span>
+
+    <h2>Don't Miss What's New!</h2>
+
+    <p>
+        Keep exploring ShopEase for exciting products and collections.
+    </p>
+
+    <a href="#shop" class="hero-button">
+        Explore Products
+        <i class="fas fa-arrow-right"></i>
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="logo">
+                Shop<span>Ease.</span>
+            </a>
+
+            <p>
+                Discover products you'll love.
+                Make every shopping experience enjoyable.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Twitter">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Explore</h4>
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Account</h4>
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Shopping</h4>
+
+            <a href="{% url 'cart' %}">Shopping Cart</a>
+            <a href="#shop">Browse Products</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <p>© 2026 ShopEase. All rights reserved.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- HOMEPAGE INTERACTIONS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("productSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortSelect = document.getElementById("sortProducts");
+    const productGrid = document.getElementById("productGrid");
+    const noProducts = document.getElementById("noProducts");
+
+    if (!productGrid) return;
+
+    const cards = Array.from(
+        productGrid.querySelectorAll(".product-card")
+    );
+
+    function filterProducts() {
+
+        const search = searchInput.value.toLowerCase().trim();
+        const category = categoryFilter.value;
+
+        let visible = 0;
+
+        cards.forEach(card => {
+
+            const name = card.dataset.name || "";
+            const productCategory = card.dataset.category || "";
+
+            const matchesSearch = name.includes(search);
+
+            const matchesCategory =
+                category === "all" || productCategory === category;
+
+            const show = matchesSearch && matchesCategory;
+
+            card.style.display = show ? "" : "none";
+
+            if (show) visible++;
+
+        });
+
+        noProducts.style.display = visible === 0 ? "block" : "none";
+
+    }
+
+
+    function sortProducts() {
+
+        const mode = sortSelect.value;
+
+        const sorted = [...cards];
+
+        sorted.sort((a, b) => {
+
+            if (mode === "low") {
+                return Number(a.dataset.price) - Number(b.dataset.price);
+            }
+
+            if (mode === "high") {
+                return Number(b.dataset.price) - Number(a.dataset.price);
+            }
+
+            if (mode === "name") {
+                return a.dataset.name.localeCompare(b.dataset.name);
+            }
+
+            return 0;
+
+        });
+
+        sorted.forEach(card => productGrid.appendChild(card));
+
+        filterProducts();
+
+    }
+
+
+    searchInput.addEventListener("input", filterProducts);
+
+    categoryFilter.addEventListener("change", filterProducts);
+
+    sortSelect.addEventListener("change", sortProducts);
+
+
+    document.querySelectorAll("[data-category-link]").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            categoryFilter.value = this.dataset.categoryLink;
+
+            filterProducts();
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
