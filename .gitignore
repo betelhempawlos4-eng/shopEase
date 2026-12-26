@@ -23,3 +23,5 @@ backend/db.sqlite3
 Thumbs.db
 # Duplicate image folder
 /image/
+# Django collected static files
+backend/staticfiles/
